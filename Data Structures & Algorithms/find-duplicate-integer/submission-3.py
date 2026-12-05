@@ -1,0 +1,14 @@
+class Solution:
+    
+    def findDuplicate(self, nums: List[int]) -> int:
+        fast, slow = nums[0], nums[0]
+        while True:
+            fast = nums[nums[fast]]
+            slow = nums[slow]
+            if fast == slow:
+                break
+        head = nums[0]
+        while head != fast:
+            head = nums[head]
+            fast = nums[fast]
+        return fast
